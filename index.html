@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PERSPay Q&Aサイト</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="PERSPay Q&A トップ">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-text">PERSPay <strong>Q&A</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="主要メニュー">
+          <a href="#faq">FAQ</a>
+          <a href="#ai">AIアシスタント</a>
+          <a href="#contact">問い合わせ</a>
+        </nav>
+        <div class="top-actions">
+          <button class="ghost-button" type="button" data-login-trigger>
+            <span class="button-icon lock-icon" aria-hidden="true"></span>
+            ログイン
+          </button>
+          <button class="primary-button" type="button" data-admin-trigger>
+            <span class="button-icon shield-icon" aria-hidden="true"></span>
+            管理者ログイン
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero-panel" aria-labelledby="hero-title">
+          <div class="hero-visual left-visual" aria-hidden="true">
+            <div class="screen-card">
+              <span class="screen-p">P</span>
+            </div>
+            <span class="floating-check"></span>
+          </div>
+          <div class="hero-copy">
+            <h1 id="hero-title">お困りごとを、すばやく解決</h1>
+            <p>キーワードから必要な回答を探せます。</p>
+            <form class="search-box" role="search" aria-label="FAQ検索" id="searchForm">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="searchInput" type="search" placeholder="何に困っていますか？" autocomplete="off" />
+              <kbd>Ctrl K</kbd>
+            </form>
+            <div class="quick-tags" aria-label="よく検索されるキーワード">
+              <button type="button" data-query="ログイン">ログイン</button>
+              <button type="button" data-query="スキャナー">スキャナー</button>
+              <button type="button" data-query="請求">請求</button>
+              <button type="button" data-query="返金">返金</button>
+            </div>
+          </div>
+          <div class="hero-visual right-visual" aria-hidden="true">
+            <span class="shield-large"></span>
+            <span class="search-card-mini"></span>
+          </div>
+        </section>
+
+        <section class="content-grid" aria-label="Q&Aコンテンツ">
+          <div class="main-column">
+            <section class="section-block" aria-labelledby="audience-title">
+              <div class="section-heading">
+                <span class="section-icon audience-icon" aria-hidden="true"></span>
+                <h2 id="audience-title">対象者から探す</h2>
+              </div>
+              <div class="audience-grid" id="audienceGrid"></div>
+            </section>
+
+            <section class="section-block" aria-labelledby="category-title">
+              <div class="section-heading">
+                <span class="section-icon folder-icon" aria-hidden="true"></span>
+                <h2 id="category-title">カテゴリから探す</h2>
+              </div>
+              <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="カテゴリ"></div>
+            </section>
+
+            <section class="section-block popular-section" aria-labelledby="popular-title">
+              <div class="section-heading split">
+                <span>
+                  <span class="section-icon trend-icon" aria-hidden="true"></span>
+                  <h2 id="popular-title">よく見られている質問</h2>
+                </span>
+                <a href="#faq">すべて見る</a>
+              </div>
+              <ol class="popular-list" id="popularList"></ol>
+            </section>
+
+            <section class="section-block result-section" id="faq" aria-labelledby="result-title">
+              <div class="section-heading split">
+                <span>
+                  <span class="section-icon result-icon" aria-hidden="true"></span>
+                  <h2 id="result-title">FAQ・検索結果</h2>
+                </span>
+                <p id="resultCount">0件</p>
+              </div>
+              <div class="result-grid" id="resultGrid"></div>
+            </section>
+          </div>
+
+          <aside class="side-column" aria-label="補助メニュー">
+            <section class="ai-panel" id="ai" aria-labelledby="ai-title">
+              <div class="panel-label">β版</div>
+              <div class="ai-head">
+                <span class="spark-icon" aria-hidden="true"></span>
+                <div>
+                  <h2 id="ai-title">AIアシスタントに質問する</h2>
+                  <p>FAQと承認済み履歴から回答します。</p>
+                </div>
+              </div>
+              <div class="robot-wrap" aria-hidden="true">
+                <div class="robot">
+                  <span class="robot-eye left"></span>
+                  <span class="robot-eye right"></span>
+                  <span class="robot-smile"></span>
+                </div>
+                <span class="bubble one">操作方法を知りたい</span>
+                <span class="bubble two">エラー原因を調べたい</span>
+                <span class="bubble three">設定方法を確認したい</span>
+              </div>
+              <button class="primary-button wide" type="button" data-chat-open>
+                <span class="button-icon chat-icon" aria-hidden="true"></span>
+                AIに質問する
+              </button>
+              <p class="note">個人情報や権限外の情報は回答に出しません。</p>
+            </section>
+
+            <section class="security-card" aria-labelledby="security-title">
+              <span class="section-icon shield-small" aria-hidden="true"></span>
+              <div>
+                <h2 id="security-title">安心・安全なサポート</h2>
+                <p>公開FAQ、ログイン限定FAQ、管理者限定FAQを分けて管理します。</p>
+              </div>
+            </section>
+
+            <section class="contact-card" id="contact" aria-labelledby="contact-title">
+              <h2 id="contact-title">解決しない場合</h2>
+              <p>FAQ候補として管理画面に登録し、社内確認後に公開できます。</p>
+              <button class="ghost-button wide" type="button" data-admin-trigger>問い合わせを登録</button>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="admin-drawer" id="adminDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close-admin></div>
+      <aside class="drawer-panel" aria-labelledby="drawer-title" role="dialog" aria-modal="true">
+        <button class="icon-button close-button" type="button" data-close-admin aria-label="閉じる"></button>
+        <h2 id="drawer-title">管理画面の枠組み</h2>
+        <p>Drive、Chatwork、Slackから取り込んだ候補を社内確認して公開します。</p>
+        <div class="workflow">
+          <div><strong>取込候補</strong><span>未処理 24件</span></div>
+          <div><strong>社内確認中</strong><span>7件</span></div>
+          <div><strong>公開済み</strong><span>126件</span></div>
+        </div>
+        <div class="drawer-list">
+          <article>
+            <span>CAN-0042</span>
+            <h3>請求書の確認方法を教えてください</h3>
+            <p>カテゴリ: 請求関連 / 権限: 公開 / 状態: 社内確認中</p>
+          </article>
+          <article>
+            <span>CAN-0043</span>
+            <h3>スキャナーの接続が切れる場合の対応</h3>
+            <p>カテゴリ: 機器関連 / 権限: ログイン限定 / 状態: 下書き</p>
+          </article>
+        </div>
+      </aside>
+    </div>
+
+    <div class="chat-window" id="chatWindow" aria-hidden="true">
+      <div class="chat-card" role="dialog" aria-labelledby="chat-title" aria-modal="true">
+        <header>
+          <div>
+            <h2 id="chat-title">PERSPay AIアシスタント</h2>
+            <p>承認済みFAQを優先して回答します。</p>
+          </div>
+          <button class="icon-button close-button" type="button" data-chat-close aria-label="閉じる"></button>
+        </header>
+        <div class="chat-body" id="chatBody">
+          <div class="message assistant">こんにちは。ログイン、請求、機器トラブルなどを質問できます。</div>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" placeholder="例: スキャナーが読み取れません" />
+          <button class="primary-button" type="submit">送信</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
